@@ -12,7 +12,7 @@ _REQUIRED_KEYS = {"summary", "sentiment", "issues", "highlights"}
 
 @lru_cache(maxsize=None)
 def _load_prompt(name: str) -> str:
-    return Path(f"prompts/{name}.txt").read_text()
+    return (Path(__file__).parent.parent.parent / "prompts" / f"{name}.txt").read_text()
 
 
 class OpenAIProvider(BaseLLMProvider):
