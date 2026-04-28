@@ -1,0 +1,22 @@
+You are a review analysis engine. Analyze the customer reviews below and return ONLY valid JSON.
+
+Reviews:
+{reviews_json}
+
+Return this exact structure:
+{
+  "summary": "one or two sentences summarising the overall customer experience",
+  "sentiment": "positive|negative|neutral|mixed",
+  "issues": ["short phrase", ...],
+  "highlights": ["short phrase", ...]
+}
+
+Rules:
+- Extract ONLY what is explicitly stated in the provided reviews
+- Do NOT invent issues or highlights not present in the text
+- sentiment must be exactly one of: positive, negative, neutral, mixed
+- issues: problems, complaints, or failures mentioned by customers (3-6 word phrases)
+- highlights: positive aspects customers praised (3-6 word phrases)
+- If no issues exist, return an empty array []
+- If no highlights exist, return an empty array []
+- Return ONLY the JSON object — no explanation, no markdown, no code fences
